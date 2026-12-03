@@ -1,0 +1,15 @@
+{
+  "name": "ebsu-enquiry-bot-report",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds docs/project-report.docx from the Markdown chapters in content/.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "pdf": "python3 topdf.py ../project-report.docx ../project-report.pdf"
+  },
+  "dependencies": {
+    "docx": "9.7.1",
+    "jszip": "3.10.1"
+  }
+}

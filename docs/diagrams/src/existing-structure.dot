@@ -1,0 +1,38 @@
+// Components of the existing system and how they relate (Chapter Three).
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.5, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#FFFDF9", color="#5C544C", penwidth=1.2, margin="0.14,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=10, color="#5C544C", arrowsize=0.8];
+
+  student [label=<<b>Students and applicants</b>>, fillcolor="#FCE8DF", color="#C44A1F"];
+
+  search [label="Web search\nengine"];
+  peers  [label="Other students\n(unofficial answers)", style="rounded,dashed", color="#8A8178"];
+
+  subgraph cluster_web {
+    label="Official online channels"; style="rounded,filled"; fillcolor="#FDF2EC"; color="#C44A1F"; fontcolor="#A63D17";
+    main [label=<<b>Main website</b> (ebsu.edu.ng)<br/>news and notices, admission<br/>procedures, faculties and<br/>departments, contacts>];
+    portals [label=<<b>Portals and subdomains</b><br/>iportal: admission, student<br/>portal, transcripts<br/>portal: results<br/>services: online clearance<br/>spgs: postgraduate admission<br/>mail (older site): fee notices>];
+    main -> portals [label=" links to"];
+  }
+
+  subgraph cluster_office {
+    label="University offices (office hours)"; style="rounded,filled"; fillcolor="#FAF6F0"; color="#24201C"; fontcolor="#24201C";
+    offices [label=<Admission Unit, Registry and<br/>Records Unit, Bursary Unit,<br/>Office of Student Affairs,<br/>ICT and Research Centre,<br/>School of Postgraduate Studies>];
+  }
+
+  norec [shape=note, fillcolor="#FFFFFF", color="#8A8178", label="No record is kept of the\nquestions students ask or\nof the answers they receive"];
+
+  student -> search [label=" searches"];
+  student -> peers [label=" asks", style=dashed];
+  student -> main [label=" browses"];
+  student -> offices [label=" visits, phones\n or emails"];
+  search -> main [label=" points to"];
+  search -> portals;
+  offices -> main [label=" publish\n notices", style=dashed, constraint=false];
+  offices -> norec [style=dotted, arrowhead=none];
+
+  {rank=same; search; peers}
+  {rank=same; main; offices}
+  {rank=same; portals; norec}
+}

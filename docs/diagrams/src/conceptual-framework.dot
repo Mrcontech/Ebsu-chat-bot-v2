@@ -1,0 +1,43 @@
+// Conceptual framework of the study (Chapter Two): how the concepts reviewed lead from a
+// student's enquiry to an answer, and how the system is evaluated.
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.36, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#FFFDF9", color="#5C544C", penwidth=1.2, margin="0.16,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=10, color="#5C544C", arrowsize=0.8];
+
+  enquiry [fillcolor="#FCE8DF", color="#C44A1F", label=<<b>Student enquiry in natural language</b><br/>English, Nigerian Pidgin, abbreviations<br/>and misspellings>];
+
+  norm [fillcolor="#FDF2EC", color="#C44A1F", label=<<b>Text normalisation</b> (Manning et al., 2008)<br/>cleaning and tokenisation; typo correction<br/>by edit distance (Levenshtein, 1966);<br/>language rules for Pidgin, short forms and<br/>synonyms; stopwords; stemming (Porter, 1980)>];
+
+  ir [fillcolor="#FDF2EC", color="#C44A1F", label=<<b>Retrieval in the vector space model</b><br/>TF-IDF weights and cosine similarity<br/>(Salton et al., 1975; Spärck Jones, 1972) with<br/>character-trigram similarity (Kondrak, 2005)>];
+
+  kb [shape=cylinder, color="#24201C", margin="0.14,0.1", label=<<b>Knowledge base</b><br/>question-answer<br/>pairs and phrasings<br/>from official<br/>EBSU sources>];
+
+  decide [style="filled", fillcolor="#FAF6F0", color="#24201C", label=<<b>Decision with confidence thresholds</b><br/>(precision and recall trade-off)>];
+
+  answer   [label="Answer with its\nofficial source\nand office"];
+  suggest  [label="\"Did you mean\"\nsuggestions"];
+  fallback [label="Honest fallback\nand referral to\nthe office"];
+
+  loop [shape=note, fillcolor="#FFFFFF", color="#8A8178", label="Unanswered questions\nare recorded; the\nadministrator adds\nthe missing answers"];
+
+  outcome [fillcolor="#FCE8DF", color="#C44A1F", label=<<b>Timely, accurate and traceable answers</b><br/>perceived usefulness and ease of use<br/>(Davis, 1989)>];
+
+  eval [style="rounded,dashed", color="#8A8178", label=<<b>Evaluation</b><br/>accuracy, precision, recall and F1<br/>(Sokolova &amp; Lapalme, 2009); usability with<br/>the System Usability Scale (Brooke, 1996)>];
+
+  enquiry -> norm -> ir -> decide;
+  ir -> kb [dir=back, style=dashed, label=" stored\n phrasings"];
+  decide -> answer [label=" high "];
+  decide -> suggest [label=" middle "];
+  decide -> fallback [label=" low "];
+  answer -> outcome;
+  suggest -> outcome;
+  fallback -> outcome;
+  fallback -> loop [style=dashed];
+  loop -> kb [style=dashed, label=" updates "];
+  outcome -> eval;
+
+  {rank=same; ir; kb}
+  {rank=same; answer; suggest; fallback}
+  {rank=same; outcome; loop}
+}
