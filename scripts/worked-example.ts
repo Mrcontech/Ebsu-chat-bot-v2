@@ -1,4 +1,4 @@
-// A small, hand-checkable TF-IDF example for the project report (Chapter 3).
+// A small, hand-checkable TF-IDF example for the project report (Section 4.5.6).
 // It uses the real matching code on a four-question knowledge base.
 //   npm run example
 import { readFileSync } from "node:fs";

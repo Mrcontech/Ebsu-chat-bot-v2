@@ -1,6 +1,6 @@
 /**
  * Accuracy testing for the matcher. Used by the admin Test bench page and by
- * `npm run evaluate` (which writes the tables used in Chapter 4).
+ * `npm run evaluate` (which writes the tables used in Chapter 5).
  *
  * Each test question either expects a particular stored answer, or expects
  * the bot to fall back ("I don't have that yet") because the question is out

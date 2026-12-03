@@ -21,3 +21,8 @@ Thumbs.db
 
 # Browser version build output (npm run build:browser-demo)
 demo/browser/dist/
+
+# Report builder (docs/report-src): installed packages and temporary files
+docs/report-src/node_modules/
+docs/report-src/.cache/
+docs/report-src/__pycache__/

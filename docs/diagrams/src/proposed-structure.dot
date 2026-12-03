@@ -1,0 +1,51 @@
+// High-level model of the proposed system: its parts and how they relate (Chapter Three).
+// Left column: the student's side; middle: the stored data; right: the administrator's side.
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#FFFDF9", color="#5C544C", penwidth=1.2, margin="0.14,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=10, color="#5C544C", arrowsize=0.8];
+
+  // left column: student side
+  student [group=L, label=<<b>Student</b>>, fillcolor="#FCE8DF", color="#C44A1F"];
+  chat    [group=L, label=<<b>Chat interface</b><br/>suggested questions,<br/>answer cards, match<br/>details, ratings>];
+  engine  [group=L, fillcolor="#FDF2EC", color="#C44A1F", label=<<b>Enquiry processor</b><br/>normalise, match,<br/>decide>];
+  reply   [group=L, fillcolor="#FDF2EC", color="#C44A1F", label=<<b>Reply composer</b><br/>answer, suggestions<br/>or fallback>];
+  route   [group=L, fillcolor="#FDF2EC", color="#C44A1F", label=<<b>Office routing</b><br/>names the office<br/>for a fallback>];
+
+  // middle column: data
+  sources [group=M, shape=note, fillcolor="#FFFFFF", color="#8A8178", label="Official EBSU\nweb pages"];
+  node [shape=cylinder, margin="0.12,0.08"];
+  rules [group=M, label="Language rules\nPidgin, short forms,\nspellings, synonyms"];
+  kb    [group=M, label="Knowledge base\nanswers, phrasings,\nsources, offices"];
+  unans [group=M, label="Unanswered\nquestions"];
+  logs  [group=M, label="Chat logs\nand ratings"];
+  node [shape=box, margin="0.14,0.08"];
+
+  // right column: administrator side
+  admin [group=R, label=<<b>Administrator</b>>, fillcolor="#FCE8DF", color="#C44A1F"];
+  panel [group=R, label=<<b>Administration panel</b><br/>dashboard, knowledge<br/>base, unanswered, logs,<br/>test bench, offices,<br/>settings>];
+  auth  [group=R, fillcolor="#FDF2EC", color="#C44A1F", label=<<b>Access control</b><br/>login and sessions>];
+
+  sources -> rules -> kb -> unans -> logs [style=invis];
+
+  student -> chat [label=" asks in\n own words"];
+  chat -> engine [dir=both, label=" message\n and reply"];
+  engine -> reply;
+  reply -> route [label=" no answer"];
+  engine -> rules [style=dashed, label="applies "];
+  engine -> kb [dir=both, style=dashed, label="compares"];
+  reply -> unans [label="saves if not\nanswered"];
+  reply -> logs [label=" records"];
+
+  sources -> admin [style=dashed, label="compiled\ninto answers"];
+  admin -> panel [label=" logs in"];
+  panel -> auth [dir=both, label=" checks"];
+  panel -> kb [label="adds and\nedits"];
+  unans -> panel [label="reviewed"];
+
+  {rank=same; student; sources; admin}
+  {rank=same; chat; rules; panel}
+  {rank=same; engine; kb; auth}
+  {rank=same; reply; unans}
+  {rank=same; route; logs}
+}
